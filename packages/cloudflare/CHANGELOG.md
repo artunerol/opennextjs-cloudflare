@@ -1,5 +1,29 @@
 # @opennextjs/cloudflare
 
+## 1.20.20
+
+### Patch Changes
+
+- [#1525](https://github.com/opennextjs/opennextjs-cloudflare/pull/1525) [`002974d`](https://github.com/opennextjs/opennextjs-cloudflare/commit/002974d442c7a75bd94cc4f59980e108ea369320) Thanks [@ahmed-abdelkafi](https://github.com/ahmed-abdelkafi)! - fix: serve the current version when skew protection receives a deployment id such as `constructor`
+
+  Requests with a deployment id such as `constructor` or `toString` failed with "TypeError: version.split is not a function" instead of being served the current version.
+
+- [#1276](https://github.com/opennextjs/opennextjs-cloudflare/pull/1276) [`1dcae40`](https://github.com/opennextjs/opennextjs-cloudflare/commit/1dcae405301b7df2979667a5b98d44f54d5cf97e) Thanks [@spokodev](https://github.com/spokodev)! - fix: ignore repeated `initOpenNextCloudflareForDev` calls with a warning
+
+  Calling `initOpenNextCloudflareForDev` more than once in the Next.js config file made `next dev` crash with `SQLite failed; database is locked: SQLITE_BUSY` and `The Workers runtime failed to start`. Only the first call is now used, subsequent calls log a warning and are ignored.
+
+- [#1440](https://github.com/opennextjs/opennextjs-cloudflare/pull/1440) [`873d2b9`](https://github.com/opennextjs/opennextjs-cloudflare/commit/873d2b901636853b229d48a3ab95c89070f704c3) Thanks [@mathurshubham](https://github.com/mathurshubham)! - fix: render `<Head>` tags from dependencies like `next-seo`
+
+  Since Next.js 15.3, `<Head>` tags rendered by a dependency (e.g. the `<title>`, canonical and `og:` tags from `next-seo`) were missing from the HTML of pages rendered by the Worker, such as `getServerSideProps` pages and ISR fallback paths. Pages pre-rendered at build time were not affected.
+
+- [#1433](https://github.com/opennextjs/opennextjs-cloudflare/pull/1433) [`80addb0`](https://github.com/opennextjs/opennextjs-cloudflare/commit/80addb008514bebebbdc0a03ac4a209e43bed62b) Thanks [@mathurshubham](https://github.com/mathurshubham)! - fix: support packages with optional native addons
+
+  The build failed when the app used a package loading a Node.js native addon, e.g. `ssh2` (through `cpu-features`), even when the addon is optional. The error was `No loader is configured for ".node" files`, or `Could not resolve "../build/Release/cpufeatures.node"` when the addon was not built (e.g. pnpm skipping the install scripts).
+
+  Native addons can not run on Workers. They are now replaced with a module throwing a `MODULE_NOT_FOUND` error, so packages treating the addon as optional work as if it was not installed. A warning lists each stubbed addon during the build: packages that require the addon fail at runtime.
+
+- [#1502](https://github.com/opennextjs/opennextjs-cloudflare/pull/1502) [`dbe786f`](https://github.com/opennextjs/opennextjs-cloudflare/commit/dbe786fdebc65c2703d27adc02515ad1eb176649) Thanks [@haranishi](https://github.com/haranishi)! - fix: warn when the local revalidation queue is missing its service binding
+
 ## 1.20.19
 
 ### Patch Changes
